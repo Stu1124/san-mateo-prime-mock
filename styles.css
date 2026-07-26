@@ -188,3 +188,67 @@ blockquote { display: flex; align-items: center; padding: 8vw; margin: 0; font-f
 @keyframes hero-rise {
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Refined composition */
+.intro { grid-template-columns: 1.08fr .92fr; gap: clamp(50px, 10vw, 150px); align-items: start; }
+.intro-copy { max-width: 620px; }
+.intro-copy > p:not(.kicker) { max-width: 560px; }
+.intro-rule { width: 100%; height: 1px; background: var(--line); margin-top: 42px; }
+.intro-note { color: var(--muted); font-size: 12px !important; line-height: 1.6 !important; margin-top: 17px !important; }
+.intro-facts { border-top: 1px solid var(--line); }
+.intro-fact { display: grid; grid-template-columns: 35px 1fr; gap: 9px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.intro-fact > span { color: var(--yellow-dark); font-size: 11px; padding-top: 2px; }
+.intro-fact strong { font-family: "Libre Baskerville", Georgia, serif; font-size: 18px; font-weight: 400; }
+.intro-fact p { grid-column: 2; color: var(--muted); font-size: 13px; line-height: 1.6; margin: 3px 0 0; }
+.feature { display: block; }
+.feature-copy { max-width: 720px; margin-bottom: 72px; }
+.feature-copy > p:not(.kicker) { max-width: 620px; }
+.feature-menu-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.feature-menu-pages .menu-page img { height: 480px; }
+.feature-menu-pages .menu-page { transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.feature-menu-pages .menu-page:hover { transform: translateY(-7px); }
+
+.reviews { display: block; overflow: hidden; }
+.reviews-heading.section { max-width: var(--max); padding-bottom: 55px; }
+.reviews-heading h2 { max-width: 650px; }
+.reviews-heading p:not(.kicker) { max-width: 400px; }
+.review-ticker { width: 100%; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+.review-track { display: flex; width: max-content; animation: review-scroll 92s linear infinite; }
+.review-ticker:hover .review-track { animation-play-state: paused; }
+.review-tile { flex: 0 0 310px; min-height: 150px; margin-right: 18px; padding: 19px 22px; border: 1px solid var(--line); background: rgba(255,255,255,.18); }
+.review-tile > span { color: var(--yellow-dark); letter-spacing: .13em; font-size: 12px; }
+.review-tile p { font-family: "Libre Baskerville", Georgia, serif; font-size: 14px; line-height: 1.45; letter-spacing: -.02em; margin: 16px 0 22px; }
+.review-tile strong { display: block; font-size: 11px; letter-spacing: .03em; }
+.review-tile i { color: var(--muted); font-style: normal; font-weight: 400; margin-left: 7px; }
+.review-controls, .review-stage { display: none; }
+
+.good-to-know { grid-template-columns: .82fr 1.18fr; }
+.good-grid { margin-top: 0; }
+.private-visual { min-height: 330px; display: flex; flex-direction: column; justify-content: center; padding: 48px; background: var(--ink); color: var(--paper); }
+.private-visual span { color: var(--yellow); font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(90px, 14vw, 180px); line-height: .8; letter-spacing: -.1em; }
+.private-visual strong { font-family: "Libre Baskerville", Georgia, serif; font-size: 21px; font-weight: 400; margin-top: 35px; }
+.private-visual small { color: rgba(255,255,255,.58); font-size: 12px; margin-top: 7px; }
+
+@keyframes review-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) {
+  .intro { display: block; }
+  .intro-facts { margin-top: 60px; }
+  .feature-copy { margin-bottom: 50px; }
+  .feature-menu-pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; }
+  .feature-menu-pages .menu-page { min-width: 82vw; scroll-snap-align: start; }
+  .feature-menu-pages .menu-page img { height: 430px; }
+  .reviews-heading.section { padding-bottom: 50px; }
+  .review-track { animation-duration: 75s; }
+  .review-tile { flex-basis: 285px; }
+  .good-to-know { display: block; }
+  .good-grid { margin-top: 42px; }
+  .private-visual { min-height: 280px; margin-top: 55px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-track { animation: none; }
+}
