@@ -67,6 +67,30 @@
       </div>
     </section>
 
+    <section class="menu-gallery section" id="full-menu">
+      <div class="menu-gallery-heading">
+        <div>
+          <p class="kicker dark-kicker">The full menu</p>
+          <h2>Take your time with it.</h2>
+        </div>
+        <p>Browse the current menu pages below. Select any page to open it at full size.</p>
+      </div>
+      <div class="menu-pages">
+        <button class="menu-page reveal" type="button" data-menu-image="assets/appetizer-menu.jpg" data-menu-label="Appetizer menu">
+          <img src="assets/appetizer-menu.jpg" alt="San Mateo Prime appetizer menu">
+          <span>Appetizers <b>View full page ↗</b></span>
+        </button>
+        <button class="menu-page reveal" type="button" data-menu-image="assets/dinner-menu.jpg" data-menu-label="Dinner menu">
+          <img src="assets/dinner-menu.jpg" alt="San Mateo Prime dinner menu">
+          <span>Dinner <b>View full page ↗</b></span>
+        </button>
+        <button class="menu-page reveal" type="button" data-menu-image="assets/dessert-menu.jpg" data-menu-label="Dessert menu">
+          <img src="assets/dessert-menu.jpg" alt="San Mateo Prime dessert menu">
+          <span>Dessert <b>View full page ↗</b></span>
+        </button>
+      </div>
+    </section>
+
     <section class="quote-band">
       <div class="quote-image reveal"><img src="assets/dining.jpg" alt="The San Mateo Prime dining room"></div>
       <blockquote class="reveal">“A cozy yet elegant room for a dinner worth taking your time with.”</blockquote>
@@ -160,6 +184,12 @@
     <span>Concept redesign by Aristu &amp; Co</span>
     <span>Images and public details used for mockup purposes</span>
   </footer>
+
+  <dialog class="menu-lightbox" aria-label="Full menu image">
+    <button class="lightbox-close" type="button" aria-label="Close menu">×</button>
+    <img src="" alt="">
+    <p></p>
+  </dialog>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) {
@@ -205,6 +235,22 @@
     } else {
       document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
     }
+
+    const lightbox = document.querySelector('.menu-lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const lightboxLabel = lightbox.querySelector('p');
+    document.querySelectorAll('.menu-page').forEach((page) => {
+      page.addEventListener('click', () => {
+        lightboxImage.src = page.dataset.menuImage;
+        lightboxImage.alt = page.dataset.menuLabel;
+        lightboxLabel.textContent = page.dataset.menuLabel;
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
   </script>
 </body>
 </html>

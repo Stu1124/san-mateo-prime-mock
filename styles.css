@@ -77,6 +77,21 @@ h2 { font-size: clamp(32px, 4.2vw, 58px); line-height: 1.1; }
 .menu-list strong { font-family: "Libre Baskerville", Georgia, serif; font-weight: 400; font-size: 16px; }
 .menu-list small { grid-column: 2; color: var(--muted); font-size: 12px; margin-top: 5px; }
 
+.menu-gallery { border-top: 1px solid var(--line); }
+.menu-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-bottom: 50px; }
+.menu-gallery-heading > p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 270px; margin: 0 0 5px; }
+.menu-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.menu-page { appearance: none; border: 0; padding: 0; background: #d6c39e; text-align: left; cursor: zoom-in; overflow: hidden; color: var(--ink); }
+.menu-page img { height: 480px; object-fit: contain; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.menu-page:hover img { transform: scale(1.035); }
+.menu-page > span { display: flex; justify-content: space-between; align-items: center; padding: 16px 17px; background: var(--ink); color: var(--paper); font-size: 13px; }
+.menu-page b { color: var(--yellow); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.menu-lightbox { width: min(92vw, 760px); max-height: 94vh; padding: 35px 25px 22px; border: 0; background: #d6c39e; color: var(--ink); }
+.menu-lightbox::backdrop { background: rgba(19,19,17,.82); backdrop-filter: blur(7px); }
+.menu-lightbox img { width: 100%; max-height: calc(94vh - 95px); object-fit: contain; }
+.menu-lightbox p { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin: 14px 0 0; }
+.lightbox-close { position: absolute; top: 8px; right: 12px; border: 0; background: transparent; color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; }
+
 .quote-band { background: var(--ink); color: white; display: grid; grid-template-columns: 1fr 1fr; min-height: 430px; }
 .quote-image { min-height: 430px; }
 blockquote { display: flex; align-items: center; padding: 8vw; margin: 0; font-family: "Libre Baskerville", Georgia, serif; font-size: clamp(27px, 4vw, 56px); line-height: 1.18; letter-spacing: -.05em; }
@@ -147,6 +162,11 @@ blockquote { display: flex; align-items: center; padding: 8vw; margin: 0; font-f
   .good-to-know { display: block; }
   .good-image { height: 460px; margin-bottom: 55px; }
   .good-grid { grid-template-columns: 1fr; }
+  .menu-gallery-heading { display: block; }
+  .menu-gallery-heading > p { margin-top: 22px; }
+  .menu-pages { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; }
+  .menu-page { min-width: 82vw; scroll-snap-align: start; }
+  .menu-page img { height: 430px; }
   .private-image { height: 330px; margin-top: 55px; }
   .closing { display: block; padding: 65px 24px; }
   .closing-contact { text-align: left; margin-top: 35px; }
